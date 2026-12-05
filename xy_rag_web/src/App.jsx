@@ -6,6 +6,7 @@ import CollectionFormPage from './pages/CollectionFormPage'
 import DataTypesPage from './pages/DataTypesPage'
 import DataTypeFormPage from './pages/DataTypeFormPage'
 import LayoutAnalyzePage from './pages/LayoutAnalyzePage'
+import OxrPage from './pages/oxr/OxrPage'
 
 /**
  * 应用路由配置
@@ -25,6 +26,7 @@ function App() {
           <Route path="data-types/new" element={<DataTypeFormPage />} />
           <Route path="data-types/:id/edit" element={<DataTypeFormPage />} />
           <Route path="layout-analyze" element={<LayoutAnalyzePage />} />
+          <Route path="oxr" element={<OxrPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

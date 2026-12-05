@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { Database, Layers, Activity, Menu, X, ScanSearch } from 'lucide-react'
+import { Database, Layers, Activity, Menu, X, ScanSearch, ScanText } from 'lucide-react'
 import { useState } from 'react'
 import { cn } from '../lib/utils'
 
@@ -11,6 +11,7 @@ const navItems = [
   { path: '/collections', label: '集合管理', icon: Database },
   { path: '/data-types', label: '数据类型', icon: Layers },
   { path: '/layout-analyze', label: '版面分析', icon: ScanSearch },
+  { path: '/oxr', label: 'OXR 解析', icon: ScanText },
 ]
 
 /**
