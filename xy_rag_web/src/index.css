@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * CSS 变量定义
+ *
+ * 这里定义一套类似 shadcn/ui 的 HSL 色板，便于 Tailwind 配置中的 theme.extend.colors 引用。
+ * 通过调整这些变量即可全局切换明暗主题。
+ */
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --radius: 0.5rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: 'rlig' 1, 'calt' 1;
+  }
+}
+
+/**
+ * RJSF 表单基础样式覆盖
+ *
+ * react-jsonschema-form 默认使用 Bootstrap 类名，这里用 Tailwind 工具类重新定义，
+ * 使其与整体简约大气的视觉风格保持一致。
+ */
+.rjsf {
+  @apply w-full;
+}
+
+.rjsf .form-group,
+.rjsf .field {
+  @apply mb-4;
+}
+
+.rjsf label {
+  @apply block text-sm font-medium text-foreground mb-1.5;
+}
+
+.rjsf .form-control,
+.rjsf input[type='text'],
+.rjsf input[type='number'],
+.rjsf select,
+.rjsf textarea {
+  @apply w-full rounded-md border border-input bg-background px-3 py-2 text-sm shadow-sm transition-colors placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:border-ring;
+}
+
+.rjsf select {
+  @apply appearance-none;
+}
+
+.rjsf fieldset {
+  @apply rounded-lg border border-border bg-card p-4;
+}
+
+.rjsf legend {
+  @apply px-2 text-sm font-semibold text-foreground;
+}
+
+.rjsf .checkbox {
+  @apply flex items-center gap-2;
+}
+
+.rjsf .checkbox input[type='checkbox'] {
+  @apply h-4 w-4 rounded border-border text-primary focus:ring-ring;
+}
+
+.rjsf .btn {
+  @apply inline-flex items-center justify-center rounded-md text-sm font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2;
+}
+
+.rjsf .btn-add {
+  @apply bg-primary text-primary-foreground hover:bg-primary/90 px-3 py-1.5;
+}
+
+.rjsf .btn-remove {
+  @apply bg-destructive text-destructive-foreground hover:bg-destructive/90 px-3 py-1.5;
+}
+
+.rjsf .array-item {
+  @apply mb-3 rounded-md border border-border p-3 bg-card;
+}
+
+.rjsf .array-item-toolbox {
+  @apply flex justify-end gap-2 mt-2;
+}
+
+.rjsf .help-block {
+  @apply text-xs text-muted-foreground mt-1;
+}
+
+.rjsf .field-description {
+  @apply text-xs text-muted-foreground mt-1;
+}
+
+.rjsf .text-danger {
+  @apply text-sm text-destructive mt-1;
+}
+
+/**
+ * 版面分析页 docx-preview 输出容器的基础排版（原始文件预览用）
+ */
+.docx-wrapper {
+  font-family: 'Times New Roman', 'Songti SC', 'SimSun', serif;
+}
+
+/* 让 docx 每页在白纸上居中展示 */
+.docx-wrapper section.docx {
+  background: #fff;
+}
