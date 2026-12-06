@@ -1,0 +1,8 @@
+venv
+.idea
+#.env
+#.env.example
+logs
+*.log
+__pycache__
+
