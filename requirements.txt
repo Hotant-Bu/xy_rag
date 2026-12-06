@@ -1,0 +1,10 @@
+# xy_rag 后端依赖
+# 使用方式（xiyue 环境）:
+# conda run -n xiyue python -m pip install -r requirements.txt
+
+fastapi>=0.100.0
+uvicorn[standard]>=0.24.0
+qdrant-client>=1.10.0
+pydantic>=2.5.0
+pydantic-settings>=2.0.0
+python-dotenv>=1.0.0

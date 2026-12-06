@@ -1,0 +1,60 @@
+{
+  "types": [
+    {
+      "id": "text_embedding_1024",
+      "label": "文本 Embedding 1024",
+      "description": "适用于 BGE / text-embedding-3-large 等 1024 维文本向量",
+      "vector_size": 1024,
+      "distance": "Cosine",
+      "default_params": {
+        "vectors": {
+          "size": 1024,
+          "distance": "Cosine"
+        }
+      }
+    },
+    {
+      "id": "text_embedding_768",
+      "label": "文本 Embedding 768",
+      "description": "适用于 BERT / text-embedding-3-small 等 768 维文本向量",
+      "vector_size": 768,
+      "distance": "Cosine",
+      "default_params": {
+        "vectors": {
+          "size": 768,
+          "distance": "Cosine"
+        }
+      }
+    },
+    {
+      "id": "image_clip_512",
+      "label": "图像 CLIP 512",
+      "description": "CLIP 等 512 维多模态图像向量",
+      "vector_size": 512,
+      "distance": "Cosine",
+      "default_params": {
+        "vectors": {
+          "size": 512,
+          "distance": "Cosine"
+        }
+      }
+    },
+    {
+      "id": "text_sparse",
+      "label": "文本稀疏向量",
+      "description": "用于 SPLADE / BGE-M3 稀疏向量",
+      "vector_size": null,
+      "distance": null,
+      "default_params": {
+        "sparse_vectors": {
+          "text": {
+            "index": {
+              "on_disk": false
+            },
+            "modifier": "idf"
+          }
+        }
+      }
+    }
+  ]
+}
